@@ -1,0 +1,18 @@
+{% extends "locales/base.html" %}
+{% block content %}
+<h1>Directorio de Locales de Nicaragua 🇳🇮</h1>
+<p>Explora locales que ofrecen productos nacionales y tradicionales.</p>
+
+<h2>Locales Destacados</h2>
+{% for local in locales %}
+    <div>
+        <h3>{{ local.nombre }}</h3>
+        <p><strong>Departamento:</strong> {{ local.departamento }}</p>
+        <p>{{ local.descripcion }}</p>
+        <p><strong>Productos:</strong> {{ local.productos }}</p>
+        <small>Registrado por: {{ local.propietario.username }}</small>
+    </div>
+{% empty %}
+    <p>No hay locales registrados aún.</p>
+{% endfor %}
+{% endblock %}

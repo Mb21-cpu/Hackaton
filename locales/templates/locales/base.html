@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Directorio de Locales Nicaragüenses</title>
+    </head>
+<body>
+    <nav>
+        <a href="{% url 'home_view' %}">Inicio</a>
+        {% if user.is_authenticated %}
+            <span>Hola, {{ user.username }}!</span>
+            <a href="{% url 'logout_view' %}">Cerrar Sesión</a>
+        {% else %}
+            <a href="{% url 'login_view' %}">Iniciar Sesión</a>
+            <a href="{% url 'register_view' %}">Registrarse</a>
+        {% endif %}
+    </nav>
+    <main>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
